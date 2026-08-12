@@ -1,0 +1,21 @@
+version: "3.9"
+
+services:
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - redis
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+# Nota: a API por omissão usa a fila em memória (InMemoryTaskQueue), suficiente
+# para um único processo. O serviço 'redis' fica disponível para o cenário
+# distribuído (RedisTaskQueue) — vários workers, em vários containers/máquinas,
+# a consumir da mesma fila. Ver scraper/queue_backend.py.
