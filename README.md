@@ -1,6 +1,6 @@
 # Distributed Scraping Engine
 
-![Tests](https://github.com/SEU_USER/scraping-engine/actions/workflows/tests.yml/badge.svg)
+![Tests](https://github.com/paulopotapov-hash/scraping-engine/actions/workflows/tests.yml/badge.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 
 Motor de scraping concorrente e educado, escrito em Python assíncrono (`asyncio`). Distribui milhares de URLs por múltiplos workers, com rate limiting por domínio, retries com backoff exponencial, cache persistente, respeito por `robots.txt` e uma fila plugável (memória ou Redis, para escalar entre processos ou máquinas).
@@ -18,8 +18,6 @@ N workers concorrentes (asyncio)
   |
 Persistencia (SQLite) + API REST (FastAPI) ou saida JSON (CLI)
 ```
-
-Demonstração: [adicionar link após o deploy]
 
 ## Prova de concorrência real (não simulada)
 
